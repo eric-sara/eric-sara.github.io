@@ -77,7 +77,7 @@
   @keyframes stDots { 0%, 100% { opacity: .25; transform: translateY(0) } 45% { opacity: 1; transform: translateY(-3px) } }
 
   /* 結果卡 */
-  .st-no   { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(76px, 24vw, 128px); line-height: 1; color: var(--c-gold-dk);
+  .st-no   { font-family: 'Cormorant Garamond', 'Noto Serif TC', serif; font-weight: 300; font-size: clamp(76px, 24vw, 128px); line-height: 1; color: var(--c-gold-dk);
              background: linear-gradient(100deg, var(--c-gold-dk) 30%, #EBD3BE 48%, var(--c-gold-dk) 66%); background-size: 300% 100%;
              -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   /* 桌號滾完落定：彈一下，之後金面持續微微流動 */
@@ -236,7 +236,7 @@
       <div class="st-nowrap"><div class="st-no" id="rNo"></div><div class="st-burst" id="burst" aria-hidden="true"></div></div>
       <div class="st-rule" style="display:flex;justify-content:center;"><svg viewBox="0 0 320 24" aria-hidden="true" style="width:min(50vw,200px);height:24px;display:block;"><path d="M2 12 C 60 2, 120 22, 160 12 S 260 2, 318 12" stroke="#C4A38F" stroke-width="1" fill="none"></path></svg></div>
       <div class="st-name"><span id="rName"></span><small>你好</small></div>
-      <div class="st-tags"><span class="st-tag" id="rKept"></span><span class="st-tag acc" id="rFree"></span></div>
+      <div class="st-tags"><span class="st-tag" id="rKept"></span><span class="st-tag acc" id="rFree"></span><span class="st-tag" id="rKid"></span><span class="st-tag" id="rVeg"></span></div>
       <div class="st-mates" id="rMates"></div>
     </div>
     <div class="st-dog"><div class="st-dogbox" id="dog2"></div><div class="st-bubble">跟我來，帶你去</div></div>
@@ -250,7 +250,7 @@
       <div class="st-title"><span id="mName"></span>，阿狗帶路</div>
       <div class="st-label" id="mSub"></div>
     </div>
-    <div class="st-card st-mapcard"><svg class="st-map" id="map" viewBox="0 0 360 460" role="img" aria-label="會場平面圖"></svg></div>
+    <div class="st-card st-mapcard"><svg class="st-map" id="map" viewBox="0 0 351 520" role="img" aria-label="會場平面圖"></svg></div>
     <button class="st-btn sm" id="again" type="button" data-press="1">再走一次</button>
     <div class="st-bar">
       <button class="st-link" type="button" id="toCard">← 回座位卡</button>
@@ -417,6 +417,8 @@
     $('rName').textContent = g.name;
     $('rKept').textContent = '為你留了 ' + (g.seats || 1) + ' 個位子';
     $('rFree').textContent = D.freeSeating ? '同桌自由入座' : '';
+    $('rKid').textContent = g.kidChairs ? '嬰兒椅 ' + g.kidChairs + ' 張' : '';
+    $('rVeg').textContent = g.veg ? '素食 ' + g.veg + ' 份' : '';
     const mates = (seatMap[g.table] || []).filter((s) => s.first && s.g !== g).map((s) => s.g.name);
     const mb = $('rMates');
     mb.innerHTML = '';
@@ -431,7 +433,7 @@
       });
     }
     $('mName').textContent = g.name;
-    $('mSub').textContent = '跟著腳印走到 ' + g.table + ' 桌' + (table && table.label ? '（' + table.label + '）' : '');
+    $('mSub').textContent = '跟著腳印走到' + (isNaN(g.table) ? g.table : ' ' + g.table + ' 桌') + (table && table.label ? '（' + table.label + '）' : '');
     $('dog2').innerHTML = pdogHTML({ cls: 'happy', tag: String(g.table) });
     $('see').style.display = table ? '' : 'none';   // 名單上的桌號不在平面圖裡就先不給看圖
     show('s3');
@@ -439,9 +441,11 @@
   }
 
   /* ═══ 平面圖 ═══
-     座標全部來自 seat-data.js 的 plan（畫布 360×460）。 */
+     座標全部來自 seat-data.js 的 plan（畫布大小 plan.w × plan.h）。 */
   const svg = $('map');
+  svg.setAttribute('viewBox', '0 0 ' + P.w + ' ' + P.h);
   const R = P.tableR || 24, SEATS = P.seatsPerTable || 10;
+  const rOf = (t) => t.r || R;          // 主桌比較大，自己帶 r
   const DOG = { w: 38, h: 51 };        // 阿狗在平面圖上的大小（viewBox 單位，比例跟 dog_cut.png 一致），錨點在腳底中央
   let built = false, routeLayer, dogLayer, raf = 0;
 
@@ -455,27 +459,30 @@
   function build() {
     if (built) return;
     built = true;
-    const ax = P.aisleX, aw = P.aisleW, cy = P.corridorY, st = P.stage;
-    el('rect', { x: 12, y: 12, width: 336, height: 436, rx: 4, class: 'map-wall' });
-    // L 型走道：入口橫走道 → 中央直走道到舞台前
-    el('path', { d: 'M13 ' + (cy - aw / 2) + ' H ' + (ax + aw / 2) + ' V ' + (st.y + st.h + 2) + ' H ' + (ax - aw / 2) + ' V ' + (cy + aw / 2) + ' H 13 Z', class: 'map-aisle' });
+    const rm = P.room, st = P.stage, bottom = rm.y + rm.h;
+    el('rect', { x: rm.x, y: rm.y, width: rm.w, height: rm.h, rx: 4, class: 'map-wall' });
+    // 7 字型走道：從入口直上，到主桌前往左轉
+    el('path', { d: 'M' + P.runway.join(' L') + ' Z', class: 'map-aisle' });
     el('rect', { x: st.x, y: st.y, width: st.w, height: st.h, rx: 3, class: 'map-stage' });
-    el('text', { x: st.x + st.w / 2, y: st.y + st.h / 2 + 1, class: 'map-zh', 'font-size': 12, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'letter-spacing': '.3em' }).textContent = st.label;
-    // 入口：牆上開一個缺口
-    el('rect', { x: 9, y: cy - aw / 2 + 2, width: 6, height: aw - 4, fill: '#FBF7F4' });
-    el('text', { x: 22, y: cy + aw / 2 + 13, class: 'map-lbl' }).textContent = P.door.label;
-    el('text', { x: 22, y: cy + aw / 2 + 23, class: 'map-en' }).textContent = 'ENTRANCE';
+    // 舞台貼著左牆、又窄又高，字直著排
+    const sl = el('text', { class: 'map-zh', 'font-size': 12, 'text-anchor': 'middle' });
+    Array.from(st.label).forEach((ch, i, a) => {
+      el('tspan', { x: st.x + st.w / 2, y: (st.y + st.h / 2 + (i - (a.length - 1) / 2) * 17 + 4.5).toFixed(1) }, sl).textContent = ch;
+    });
+    // 入口：下方牆上開缺口，字放在門的左邊，才不會跟出發的阿狗疊在一起
+    P.doors.forEach((d) => el('rect', { x: d.x + 2, y: bottom - 3, width: d.w - 4, height: 6, fill: '#FBF7F4' }));
+    el('text', { x: P.doors[0].x - 6, y: bottom + 12, class: 'map-lbl', 'text-anchor': 'end' }).textContent = P.door.label;
+    el('text', { x: P.doors[0].x - 6, y: bottom + 22, class: 'map-en', 'text-anchor': 'end' }).textContent = 'ENTRANCE';
     routeLayer = el('g', {});
     P.tables.forEach((t, i) => {
-      const g = el('g', { class: 'tbl', 'data-no': t.no });
+      const g = el('g', { class: 'tbl', 'data-no': t.no }), r = rOf(t);
       g.style.animationDelay = (i * 0.04).toFixed(2) + 's';   // 一桌一桌亮起來
       for (let i = 0; i < SEATS; i++) {
         const a = -Math.PI / 2 + i / SEATS * Math.PI * 2;
-        el('circle', { cx: (t.x + Math.cos(a) * (R + 4.5)).toFixed(1), cy: (t.y + Math.sin(a) * (R + 4.5)).toFixed(1), r: 2.2, class: 'chair' }, g);
+        el('circle', { cx: (t.x + Math.cos(a) * (r + 4.5)).toFixed(1), cy: (t.y + Math.sin(a) * (r + 4.5)).toFixed(1), r: 2.2, class: 'chair' }, g);
       }
-      el('circle', { cx: t.x, cy: t.y, r: R - 2 }, g);
+      el('circle', { cx: t.x, cy: t.y, r: r - 2 }, g);
       el('text', { x: t.x, y: t.y + 1 }, g).textContent = t.no;
-      if (t.label) el('text', { x: t.x, y: t.y - R - 9, class: 'map-lbl', 'text-anchor': 'middle' }).textContent = t.label;
     });
     dogLayer = el('g', {});
     // enter 只在第一次打開平面圖時掛著，進場跑完就拿掉 ──
@@ -484,30 +491,49 @@
     setTimeout(() => svg.classList.remove('enter'), 1500);
   }
 
-  /* ── 終點：阿狗要停在桌子旁邊的走道上，而且不能蓋到任何一桌的桌號 ──
-     候選順序：走道那一側 → 桌子正下方的通道 → 另一側。逐一檢查阿狗的外框
-     有沒有壓到桌號（目標桌桌號放大後範圍更大），第一個過關的就是終點。 */
-  const numBox = (t, big) => { const r = big ? 12 : 9; return { x1: t.x - r, y1: t.y - r, x2: t.x + r, y2: t.y + r }; };
+  /* ── 終點：阿狗要停在桌子旁邊的通道上，不能蓋到任何一桌的桌號，橫走過去的那段也不能穿過別桌 ──
+     候選順序：走道那一側（先站開一點，擠不下再貼近桌邊）→ 桌子正下方 → 另一側 → 桌子正上方。
+     側邊的候選沿著桌心那條高度橫切過去，才鑽得過內排兩桌之間的空隙。逐一檢查阿狗的外框
+     有沒有壓到桌號（目標桌桌號放大後範圍更大；「主桌」兩個字比較寬），第一個過關的就是終點。 */
+  const numBox = (t, big) => { const r = (big ? 12 : 9) * (isNaN(t.no) ? 1.7 : 1); return { x1: t.x - r, y1: t.y - r, x2: t.x + r, y2: t.y + r }; };
   const dogBox = (x, y) => ({ x1: x - DOG.w / 2, y1: y + 4 - DOG.h, x2: x + DOG.w / 2, y2: y + 4 });
   const hits = (a, b) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
-  const inside = (b) => b.x1 >= 12 && b.x2 <= 348 && b.y1 >= P.stage.y + P.stage.h && b.y2 <= 448;
-  function okSpot(t, x, y) {
-    const db = dogBox(x, y);
-    return inside(db) && !P.tables.some((o) => hits(db, numBox(o, o === t)));
+  const stageBox = { x1: P.stage.x, y1: P.stage.y, x2: P.stage.x + P.stage.w, y2: P.stage.y + P.stage.h };
+  const inside = (b) => b.x1 >= P.room.x && b.x2 <= P.room.x + P.room.w && b.y1 >= P.room.y && b.y2 <= P.room.y + P.room.h && !hits(b, stageBox);
+  function okSpot(t, c) {
+    const db = dogBox(c.x, c.y);
+    return inside(db) && !P.tables.some((o) => hits(db, numBox(o, o === t))) && clearLane(t, c);
+  }
+  // 從主線橫切到終點的那一段，離每一桌（含椅子）都要留點空隙
+  function clearLane(t, c) {
+    const x0 = spineX(c.laneY), lo = Math.min(x0, c.x), hi = Math.max(x0, c.x);
+    return P.tables.every((o) => o === t || Math.hypot(Math.max(lo, Math.min(hi, o.x)) - o.x, c.laneY - o.y) > rOf(o) + 5);
   }
   function stopSpot(t) {
-    const side = t.x < P.aisleX ? 1 : -1;   // +1 = 走道在桌子右邊
+    const side = t.x < P.aisleX ? 1 : -1, r = rOf(t);   // side +1 = 走道在桌子右邊
     const cands = [
-      { x: t.x + side * (R + 32), y: t.y + 14, laneY: t.y + 14 },
-      { x: t.x, y: t.y + R + 37, laneY: t.y + R + 18 },
-      { x: t.x - side * (R + 32), y: t.y + 14, laneY: t.y + 14 }
+      { x: t.x + side * (r + 22), y: t.y + 14, laneY: t.y },
+      { x: t.x + side * (r + 12), y: t.y + 14, laneY: t.y },
+      { x: t.x, y: t.y + r + 37, laneY: t.y + r + 18 },
+      { x: t.x - side * (r + 22), y: t.y + 14, laneY: t.y },
+      { x: t.x, y: t.y - r - 6, laneY: t.y - r - 18 }
     ];
-    return cands.find((c) => okSpot(t, c.x, c.y)) || cands[0];
+    return cands.find((c) => okSpot(t, c)) || cands[0];
   }
 
-  /* 路線：入口 → 橫走道 → 直走道 → 該排通道 → 終點。轉角修圓。 */
+  /* 主線（spine）在某個 y 的 x：主線由門口往上走，點的 y 由大到小 */
+  function spineX(y) {
+    const s = P.spine;
+    for (let i = 1; i < s.length; i++) {
+      const [x0, y0] = s[i - 1], [x1, y1] = s[i];
+      if (y <= y0 && y >= y1) return y0 === y1 ? x1 : x0 + (x1 - x0) * (y0 - y) / (y0 - y1);
+    }
+    return s[s.length - 1][0];
+  }
+
+  /* 路線：入口 → 沿主線往上 → 到該桌那一排橫切過去 → 終點。轉角修圓。 */
   function routePts(sp) {
-    const raw = [[P.door.x - 12, P.corridorY], [P.aisleX, P.corridorY], [P.aisleX, sp.laneY], [sp.x, sp.laneY], [sp.x, sp.y]];
+    const raw = P.spine.filter((p) => p[1] > sp.laneY).concat([[spineX(sp.laneY), sp.laneY], [sp.x, sp.laneY], [sp.x, sp.y]]);
     const pts = [raw[0]];
     raw.slice(1).forEach((p) => { const l = pts[pts.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 0.5) pts.push(p); });
     return pts;
@@ -572,23 +598,34 @@
       if (aim) aim.remove();
       if (door) door.remove();
       svg.classList.add('focus');     // 其他桌退到背景，只留這一桌
-      const hr = el('circle', { cx: table.x, cy: table.y, r: R + 4, class: 'hit-ring' }, routeLayer);
+      const hr = el('circle', { cx: table.x, cy: table.y, r: rOf(table) + 4, class: 'hit-ring' }, routeLayer);
       setTimeout(() => hr.remove(), 1200);
       if (!reduced && navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
       dogEl.classList.remove('walk');
       dogEl.classList.add('happy');
       const tg = dogEl.querySelector('.ptag');
       if (tg) tg.style.opacity = '0';        // 桌子本身已經亮起來，牌子收掉
-      // 「到了！」泡泡放在阿狗頭旁、靠走道那一側，避開桌號。
+      // 「到了！」泡泡放在阿狗頭旁：先試靠走道那一側，壓到桌號或出牆就改放頭頂（往兩邊挪挪看）、再試另一側。
       // 定位用外層 <g> 的 transform 屬性；彈出動畫的 CSS transform 只掛在內層，兩者才不會互相蓋掉。
-      const bs = pt.x < P.aisleX ? 1 : -1;
-      const bubPos = el('g', { transform: 'translate(' + (pt.x + bs * 38).toFixed(1) + ' ' + (pt.y - 40).toFixed(1) + ')' }, dogLayer);
+      const side0 = pt.x < P.aisleX ? 1 : -1;
+      const spots = [
+        { x: pt.x + side0 * 38, y: pt.y - 40, bs: side0 },
+        { x: pt.x, y: pt.y - 64, bs: 0 },
+        { x: pt.x - side0 * 14, y: pt.y - 64, bs: 0 },
+        { x: pt.x + side0 * 14, y: pt.y - 64, bs: 0 },
+        { x: pt.x - side0 * 38, y: pt.y - 40, bs: -side0 }
+      ];
+      const bubOk = (s) => { const b = { x1: s.x - 25, y1: s.y - 11, x2: s.x + 25, y2: s.y + 11 }; return inside(b) && !P.tables.some((o) => hits(b, numBox(o, o === table))); };
+      const sp = spots.find(bubOk) || spots[0], bs = sp.bs;
+      const bubPos = el('g', { transform: 'translate(' + sp.x.toFixed(1) + ' ' + sp.y.toFixed(1) + ')' }, dogLayer);
       const bub = el('g', { class: 'arrive' }, bubPos);
-      el('path', { d: bs > 0 ? 'M-18 4 L-30 12 L-14 9 Z' : 'M18 4 L30 12 L14 9 Z', fill: '#FFFFFF', stroke: '#C4A38F', 'stroke-width': 1, 'stroke-linejoin': 'round' }, bub);
+      // 尾巴指向阿狗：在側邊就從側邊伸出，在頭頂就往下
+      const tail = bs > 0 ? 'M-18 4 L-30 12 L-14 9 Z' : bs < 0 ? 'M18 4 L30 12 L14 9 Z' : 'M-5 9 L' + (pt.x - sp.x).toFixed(1) + ' 19 L5 9 Z';
+      el('path', { d: tail, fill: '#FFFFFF', stroke: '#C4A38F', 'stroke-width': 1, 'stroke-linejoin': 'round' }, bub);
       el('rect', { x: -25, y: -11, width: 50, height: 22, rx: 11, fill: '#FFFFFF', stroke: '#C4A38F', 'stroke-width': 1 }, bub);
       el('text', { x: 0, y: 0.5, class: 'map-zh', 'font-size': 10, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, bub).textContent = '到了！';
       bub.classList.add('go');
-      const hs = el('g', { class: 'hearts', transform: 'translate(' + table.x + ' ' + (table.y - R - 2) + ')' }, dogLayer);
+      const hs = el('g', { class: 'hearts', transform: 'translate(' + table.x + ' ' + (table.y - rOf(table) - 2) + ')' }, dogLayer);
       [-14, 0, 14].forEach((dx) => {
         const pos = el('g', { transform: 'translate(' + dx + ' 0)' }, hs);
         el('path', { d: 'M0 4 C-5 0 -6 -3 -5 -5 C-4 -7 -1 -7 0 -5 C1 -7 4 -7 5 -5 C6 -3 5 0 0 4 Z' }, pos);
@@ -607,8 +644,8 @@
     }
 
     /* 出發前先立路標：目標桌脈動一圈、入口點一下光，走到了再收掉 */
-    aim = el('circle', { cx: table.x, cy: table.y, r: R + 7, class: 'aim-ring' }, routeLayer);
-    door = el('circle', { cx: P.door.x + 2, cy: P.corridorY, r: 4, class: 'door-glow' }, routeLayer);
+    aim = el('circle', { cx: table.x, cy: table.y, r: rOf(table) + 7, class: 'aim-ring' }, routeLayer);
+    door = el('circle', { cx: P.spine[0][0], cy: P.room.y + P.room.h, r: 4, class: 'door-glow' }, routeLayer);
     /* 走過的路線即時長出一條細線：dasharray 設成全長，dashoffset 每一格往回收 */
     live = el('path', { d: routeD(pts), class: 'route-live' }, routeLayer);
     live.style.strokeDasharray = L;

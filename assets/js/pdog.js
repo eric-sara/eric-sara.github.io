@@ -33,7 +33,7 @@
 .pdog.sniff .pbody{animation:psniff 1.1s ease-in-out infinite}
 @keyframes psniff{0%,100%{transform:rotate(-3deg) translateY(1%)}30%{transform:rotate(-8deg) translateY(2.6%)}65%{transform:rotate(4deg) translateY(1.4%)}}
 /* 嘴下的桌號牌：要大、要清楚 */
-.pdog .ptag{position:absolute;left:50%;top:43%;transform:translateX(-50%);transform-origin:50% 0;width:32%;text-align:center}
+.pdog .ptag{position:absolute;left:50%;top:43%;transform:translateX(-50%);transform-origin:50% 0;min-width:32%;white-space:nowrap;text-align:center}
 .pdog .ptag i{display:block;width:2px;height:5%;min-height:3px;background:#4A403C;margin:0 auto}
 .pdog .ptag b{display:block;background:#A9856E;border:2px solid #FFFFFF;outline:1.5px solid #A9856E;border-radius:4px;color:#FFFFFF;font-family:'Noto Serif TC',serif;font-weight:500;font-size:2.2em;line-height:1.3;padding:0 3px;box-shadow:0 2px 6px rgba(74,64,60,.25)}
 .pdog.walk .ptag{animation:pswing .5s ease-in-out infinite}
