@@ -10,7 +10,7 @@
      note      同名、部分比對時列在選單上幫忙分辨（稱謂）
      aliases   其他叫法（小名、英文名），輸入這些也查得到
    ---------------------------------------------------------
-   名單來源：頤品飯店\婚宴座位表.xlsx「座位明細」（2026/11/24 版）
+   名單來源：頤品飯店\婚宴座位表.xlsx「座位明細」（2026/12/03 版）
    「XX老婆／XX-小孩」這類代稱併進 XX 的 seats，不另列
    ========================================================= */
 window.SEAT_DATA = {
@@ -47,7 +47,6 @@ window.SEAT_DATA = {
     { name: "蔡嘉安", table: 2, seats: 1, note: "新娘姊夫" },
     { name: "乾媽", table: 2, seats: 1, note: "新娘乾媽" },
     { name: "喬喬", table: 2, seats: 1, note: "新娘乾媽姪子" },
-    { name: "林韋伶", table: 2, seats: 1, note: "新娘表妹" },
     { name: "鄧亦婷", table: 2, seats: 4, note: "阿姨" },
     // ── 3 桌 ──
     { name: "王冠翔", table: 3, seats: 1, note: "堂哥" },
@@ -74,8 +73,6 @@ window.SEAT_DATA = {
     { name: "鐘松惠", table: 5, seats: 1, note: "表嫂" },
     { name: "王蔡來春", table: 5, seats: 1, note: "奶奶" },
     { name: "王靖仁", table: 5, seats: 1, note: "叔叔" },
-    { name: "莊雅涵", table: 5, seats: 1, note: "嬸嬸" },
-    { name: "王妞妞", table: 5, seats: 1, note: "堂妹" },
     // ── 6 桌 ──
     { name: "蘆洲舅公", table: 6, seats: 10, note: "舅公", aliases: ["舅公"] },
     // ── 7 桌 ──
@@ -95,7 +92,7 @@ window.SEAT_DATA = {
     { name: "劉文豪", table: 8, seats: 1, note: "爸媽朋友" },
     { name: "水靜怡", table: 8, seats: 1, note: "爸媽朋友" },
     { name: "黃秋香", table: 8, seats: 1, note: "爸媽朋友" },
-    { name: "黃智苰", table: 8, seats: 1, note: "爸媽朋友" },
+    { name: "張玉鈴", table: 8, seats: 1, note: "爸媽朋友" },
     { name: "劉俊辰", table: 8, seats: 1, note: "爸媽朋友" },
     { name: "呂永貴", table: 8, seats: 1, note: "爸媽朋友" },
     { name: "林淑卿", table: 8, seats: 1, note: "爸媽朋友" },
@@ -122,7 +119,7 @@ window.SEAT_DATA = {
     { name: "李宇婕", table: 11, seats: 1, note: "新郎同學" },
     { name: "葉子豪", table: 11, seats: 2, note: "新郎同學" },
     // ── 12 桌 ──
-    { name: "沈俊宏", table: 12, seats: 3, note: "新郎同事" },
+    { name: "沈俊宏", table: 12, seats: 1, note: "新郎同事" },
     { name: "董守峰", table: 12, seats: 3, note: "新郎同事" },
     { name: "董俊廷", table: 12, seats: 1, note: "新郎同事" },
     { name: "蕭尚智", table: 12, seats: 2, note: "新郎同事" },
@@ -135,11 +132,12 @@ window.SEAT_DATA = {
     { name: "黃建翔", table: 13, seats: 2, note: "新郎同事" },
     { name: "許志宇", table: 13, seats: 1, note: "新郎同事" },
     { name: "許甯翔", table: 13, seats: 2, kidChairs: 1, note: "新郎同事" },
+    { name: "蕭國定", table: 13, seats: 1, note: "新郎同事" },
     // ── 14 桌 ──
     { name: "潘炫妤", table: 14, seats: 1, note: "新郎同事" },
+    { name: "陳志明", table: 14, seats: 1, note: "同事家屬" },
     { name: "郭禹伸", table: 14, seats: 2, note: "新郎同事" },
     { name: "鍾學武", table: 14, seats: 1, note: "新郎同事" },
-    { name: "蕭國定", table: 14, seats: 1, note: "新郎同事" },
     { name: "余宗翰", table: 14, seats: 3, note: "新郎同事" },
     { name: "劉東旻", table: 14, seats: 2, note: "新郎同事" },
     // ── 15 桌 ──
