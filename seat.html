@@ -82,6 +82,11 @@
              -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   /* 桌號滾完落定：彈一下，之後金面持續微微流動 */
   .st-no.landed { animation: noPop .62s cubic-bezier(.2, 1.45, .35, 1), stShine 3.6s ease-in-out .7s infinite; }
+  /* 桌名（迅得、台達⋯）：桌號落定之後才浮上來 */
+  .st-alias { margin-top: 10px; font-family: 'Noto Serif TC', serif; font-weight: 500; font-size: var(--t-lead); letter-spacing: .2em; text-indent: .2em; color: var(--c-gold-dk); }
+  .st-alias:empty { display: none; }
+  .st-no:not(.landed) + .st-alias { opacity: 0; }
+  .st-no.landed + .st-alias { animation: textIn .55s ease-out .35s both; }
   @keyframes noPop { 0% { opacity: .2; transform: scale(.55) } 60% { opacity: 1 } 100% { opacity: 1; transform: none } }
 
   /* 桌號落定時從數字後面灑出來的小花瓣 */
@@ -128,6 +133,8 @@
   .map-lbl { font-family: 'Noto Sans TC', sans-serif; font-weight: 300; fill: var(--c-ink-60); font-size: 9px; }
   .tbl circle { fill: var(--c-card); stroke: var(--c-gold); stroke-width: 1.2; transition: fill .4s, stroke .4s; }
   .tbl text   { font-family: 'Noto Serif TC', serif; font-weight: 500; font-size: 14px; fill: var(--c-ink); text-anchor: middle; dominant-baseline: central; transition: font-size .4s, fill .4s; }
+  .tbl.spare circle { stroke-dasharray: 3 2.5; }
+  .tbl.spare text   { font-size: 11px; fill: var(--c-ink-60); }
   .tbl .chair { fill: none; stroke: var(--c-gold); stroke-width: .9; opacity: .5; }
   .tbl.hit circle { fill: var(--c-gold-dk); stroke: var(--c-gold-dk); }
   .tbl.hit text   { fill: #FFFFFF; font-size: 20px; }
@@ -168,7 +175,7 @@
     .paw.go { opacity: .55; }
     .arrive.go { opacity: 1; }
     .tbl circle, .tbl text { transition: none; }
-    .st-script, .st-no.landed, .st-dots i, .st-map.enter .tbl { animation: none; }
+    .st-script, .st-no.landed, .st-no.landed + .st-alias, .st-dots i, .st-map.enter .tbl { animation: none; }
     #s3.on .st-card > *, .st-mates span, #s2.on .st-pick { animation: none; opacity: 1; transform: none; }
     #s3.on .st-rule path { animation: none; stroke-dasharray: none; }
     .aim-ring, .door-glow, .hit-ring, .puff { display: none; }
@@ -233,7 +240,7 @@
   <section class="st-screen" id="s3">
     <div class="st-card">
       <div class="st-en">your table</div>
-      <div class="st-nowrap"><div class="st-no" id="rNo"></div><div class="st-burst" id="burst" aria-hidden="true"></div></div>
+      <div class="st-nowrap"><div class="st-no" id="rNo"></div><div class="st-alias" id="rAlias"></div><div class="st-burst" id="burst" aria-hidden="true"></div></div>
       <div class="st-rule" style="display:flex;justify-content:center;"><svg viewBox="0 0 320 24" aria-hidden="true" style="width:min(50vw,200px);height:24px;display:block;"><path d="M2 12 C 60 2, 120 22, 160 12 S 260 2, 318 12" stroke="#C4A38F" stroke-width="1" fill="none"></path></svg></div>
       <div class="st-name"><span id="rName"></span><small>你好</small></div>
       <div class="st-tags"><span class="st-tag" id="rKept"></span><span class="st-tag acc" id="rFree"></span><span class="st-tag" id="rKid"></span><span class="st-tag" id="rVeg"></span></div>
@@ -415,6 +422,7 @@
     guest = g;
     table = P.tables.find((t) => String(t.no) === String(g.table));
     $('rName').textContent = g.name;
+    $('rAlias').textContent = table && table.label ? table.label : '';
     $('rKept').textContent = '為你留了 ' + (g.seats || 1) + ' 個位子';
     $('rFree').textContent = D.freeSeating ? '同桌自由入座' : '';
     $('rKid').textContent = g.kidChairs ? '嬰兒椅 ' + g.kidChairs + ' 張' : '';
@@ -477,7 +485,8 @@
     P.tables.forEach((t, i) => {
       const g = el('g', { class: 'tbl', 'data-no': t.no }), r = rOf(t);
       g.style.animationDelay = (i * 0.04).toFixed(2) + 's';   // 一桌一桌亮起來
-      for (let i = 0; i < SEATS; i++) {
+      if (t.spare) g.classList.add('spare');
+      for (let i = 0; i < (t.spare ? 0 : SEATS); i++) {
         const a = -Math.PI / 2 + i / SEATS * Math.PI * 2;
         el('circle', { cx: (t.x + Math.cos(a) * (r + 4.5)).toFixed(1), cy: (t.y + Math.sin(a) * (r + 4.5)).toFixed(1), r: 2.2, class: 'chair' }, g);
       }
