@@ -67,7 +67,7 @@ window.SEAT_DATA = {
     { name: "鄧條枝", table: 4, seats: 1, note: "叔公" },
     // ── 5 桌 ──
     { name: "王麗妍", table: 5, seats: 1, note: "大姑姑" },
-    { name: "陳明芳", table: 5, seats: 1, note: "表哥" },
+    { name: "陳俊輝", table: 5, seats: 1, note: "表哥" },
     { name: "陳永浩", table: 5, seats: 1, note: "表姪" },
     { name: "陳政宇", table: 5, seats: 1, note: "表姪" },
     { name: "鐘松惠", table: 5, seats: 1, note: "表嫂" },
