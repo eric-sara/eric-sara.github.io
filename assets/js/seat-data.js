@@ -97,8 +97,8 @@ window.SEAT_DATA = {
     { name: "呂永貴", table: 8, seats: 1, note: "爸媽朋友" },
     { name: "林淑卿", table: 8, seats: 1, note: "爸媽朋友" },
     // ── 9 桌 ──
-    { name: "謝欣余", table: 9, seats: 1, note: "新郎同學" },
-    { name: "李濬志", table: 9, seats: 1, note: "同學家屬" },
+    { name: "吳映萱", table: 9, seats: 1, note: "新郎同學" },
+    { name: "林崇男", table: 9, seats: 1, note: "同學家屬" },
     { name: "莊維荃", table: 9, seats: 1, note: "新郎同學" },
     { name: "戴伯恩", table: 9, seats: 1, note: "新郎同學" },
     { name: "許珊綺", table: 9, seats: 2, note: "新郎同學" },
@@ -114,8 +114,8 @@ window.SEAT_DATA = {
     { name: "蔡尹凱", table: 11, seats: 1, note: "新郎同學" },
     { name: "尹沛姍", table: 11, seats: 1, note: "同學家屬" },
     { name: "羅絮馨", table: 11, seats: 2, note: "新郎同學" },
-    { name: "吳映萱", table: 11, seats: 1, note: "新郎同學" },
-    { name: "林崇男", table: 11, seats: 1, note: "同學家屬" },
+    { name: "謝欣余", table: 11, seats: 1, note: "新郎同學" },
+    { name: "李濬志", table: 11, seats: 1, note: "同學家屬" },
     { name: "李宇婕", table: 11, seats: 1, note: "新郎同學" },
     { name: "葉子豪", table: 11, seats: 2, note: "新郎同學" },
     // ── 12 桌 ──
