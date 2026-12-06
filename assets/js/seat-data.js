@@ -105,7 +105,7 @@ window.SEAT_DATA = {
     { name: "蔡穎軒", table: 9, seats: 1, note: "新郎同學" },
     { name: "展志航", table: 9, seats: 1, note: "同學家屬" },
     // ── 10 桌 ──
-    { name: "碩晉", table: 10, seats: 2, note: "新娘同事" },
+    { name: "康碩晉", table: 10, seats: 2, note: "新娘同事" },
     { name: "洪敍銘", table: 10, seats: 2, note: "新娘同事" },
     { name: "黃馨儀", table: 10, seats: 2, note: "新娘同事" },
     { name: "黃子瑜", table: 10, seats: 2, note: "新娘同事" },
