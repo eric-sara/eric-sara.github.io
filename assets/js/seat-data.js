@@ -10,7 +10,7 @@
      note      同名、部分比對時列在選單上幫忙分辨（稱謂）
      aliases   其他叫法（小名、英文名），輸入這些也查得到
    ---------------------------------------------------------
-   名單來源：頤品飯店\婚宴座位表.xlsx「座位明細」（2026/12/03 版）
+   名單來源：頤品飯店\婚宴座位表.xlsx「座位明細」（2026/12/07 版）
    「XX老婆／XX-小孩」這類代稱併進 XX 的 seats，不另列
    ========================================================= */
 window.SEAT_DATA = {
@@ -104,20 +104,20 @@ window.SEAT_DATA = {
     { name: "許珊綺", table: 9, seats: 2, note: "新郎同學" },
     { name: "蔡穎軒", table: 9, seats: 1, note: "新郎同學" },
     { name: "展志航", table: 9, seats: 1, note: "同學家屬" },
+    { name: "謝欣余", table: 9, seats: 1, note: "新郎同學" },
+    { name: "李濬志", table: 9, seats: 1, note: "同學家屬" },
     // ── 10 桌 ──
     { name: "康碩晉", table: 10, seats: 2, note: "新娘同事" },
     { name: "洪敍銘", table: 10, seats: 2, note: "新娘同事" },
     { name: "黃馨儀", table: 10, seats: 2, note: "新娘同事" },
     { name: "黃子瑜", table: 10, seats: 2, note: "新娘同事" },
-    { name: "林凱囷", table: 10, seats: 2, note: "新郎同學" },
     // ── 11 桌 ──
     { name: "蔡尹凱", table: 11, seats: 1, note: "新郎同學" },
     { name: "尹沛姍", table: 11, seats: 1, note: "同學家屬" },
     { name: "羅絮馨", table: 11, seats: 2, note: "新郎同學" },
-    { name: "謝欣余", table: 11, seats: 1, note: "新郎同學" },
-    { name: "李濬志", table: 11, seats: 1, note: "同學家屬" },
     { name: "李宇婕", table: 11, seats: 1, note: "新郎同學" },
     { name: "葉子豪", table: 11, seats: 2, note: "新郎同學" },
+    { name: "林凱囷", table: 11, seats: 3, note: "新郎同學" },
     // ── 12 桌 ──
     { name: "沈俊宏", table: 12, seats: 1, note: "新郎同事" },
     { name: "董守峰", table: 12, seats: 3, note: "新郎同事" },
@@ -151,7 +151,6 @@ window.SEAT_DATA = {
     // ── 16 桌 ──
     { name: "黃家祥", table: 16, seats: 1, note: "新郎同事" },
     { name: "余思佑", table: 16, seats: 1, note: "新郎同事" },
-    { name: "吳富全", table: 16, seats: 1, note: "新郎同事" },
     { name: "劉得炫", table: 16, seats: 1, note: "新郎同事" },
     { name: "郭庭瑋", table: 16, seats: 1, note: "新郎同事" },
     { name: "郭秋黎", table: 16, seats: 1, note: "同事家屬" },
