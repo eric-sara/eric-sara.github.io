@@ -47,7 +47,9 @@ window.SEAT_DATA = {
     { name: "蔡嘉安", table: 2, seats: 1, note: "新娘姊夫" },
     { name: "乾媽", table: 2, seats: 1, note: "新娘乾媽" },
     { name: "喬喬", table: 2, seats: 1, note: "新娘乾媽姪子" },
-    { name: "鄧亦婷", table: 2, seats: 4, note: "阿姨" },
+    { name: "鄧亦婷", table: 2, seats: 3, note: "阿姨" },
+    { name: "倪國倩", table: 2, seats: 1, note: "嬸婆" },
+    { name: "鄧條枝", table: 2, seats: 1, note: "叔公" },
     // ── 3 桌 ──
     { name: "王冠翔", table: 3, seats: 1, note: "堂哥" },
     { name: "王冠琮", table: 3, seats: 1, note: "堂哥" },
@@ -64,7 +66,6 @@ window.SEAT_DATA = {
     { name: "鄧宇翔", table: 4, seats: 2, kidChairs: 2, note: "表弟" },
     { name: "鄧安雅", table: 4, seats: 2, note: "表妹" },
     { name: "鄧安琪", table: 4, seats: 2, note: "表妹" },
-    { name: "鄧條枝", table: 4, seats: 1, note: "叔公" },
     // ── 5 桌 ──
     { name: "王麗妍", table: 5, seats: 1, note: "大姑姑" },
     { name: "陳俊輝", table: 5, seats: 1, note: "表哥" },
