@@ -10,7 +10,7 @@
      note      同名、部分比對時列在選單上幫忙分辨（稱謂）
      aliases   其他叫法（小名、英文名），輸入這些也查得到
    ---------------------------------------------------------
-   名單來源：頤品飯店\婚宴座位表.xlsx「座位明細」（2026/12/08 版）
+   名單來源：頤品飯店\婚宴座位表.xlsx「座位明細」（2026/12/11 版）
    「XX老婆／XX-小孩」這類代稱併進 XX 的 seats，不另列
    ========================================================= */
 window.SEAT_DATA = {
@@ -74,6 +74,8 @@ window.SEAT_DATA = {
     { name: "鐘松惠", table: 5, seats: 1, note: "表嫂" },
     { name: "王蔡來春", table: 5, seats: 1, note: "奶奶" },
     { name: "王靖仁", table: 5, seats: 1, note: "叔叔" },
+    { name: "莊雅涵", table: 5, seats: 1, note: "嬸嬸" },
+    { name: "王妞妞", table: 5, seats: 1, note: "堂妹" },
     // ── 6 桌 ──
     { name: "蘆洲舅公", table: 6, seats: 10, note: "舅公", aliases: ["舅公"] },
     // ── 7 桌 ──
@@ -86,7 +88,7 @@ window.SEAT_DATA = {
     { name: "陳惠敏", table: 7, seats: 1, note: "爸媽朋友" },
     { name: "鄭金鶴", table: 7, seats: 1, note: "爸媽朋友" },
     { name: "陳小弟", table: 7, seats: 1, note: "爸媽朋友" },
-    { name: "黃彩鷹", table: 7, seats: 1, note: "張瓊姿女兒" },
+    { name: "黃彩鷹", table: 7, seats: 1, veg: 1, note: "張瓊姿女兒" },
     // ── 8 桌 ──
     { name: "侯美惠", table: 8, seats: 1, note: "爸媽朋友" },
     { name: "高宏鳴", table: 8, seats: 1, note: "爸媽朋友" },
