@@ -10,7 +10,7 @@
      note      同名、部分比對時列在選單上幫忙分辨（稱謂）
      aliases   其他叫法（小名、英文名），輸入這些也查得到
    ---------------------------------------------------------
-   名單來源：頤品飯店\婚宴座位表.xlsx「座位明細」（2026/12/11 版）
+   名單來源：頤品飯店\婚宴座位表.xlsx「座位明細」（2026/12/11b 版）
    「XX老婆／XX-小孩」這類代稱併進 XX 的 seats，不另列
    ========================================================= */
 window.SEAT_DATA = {
@@ -42,11 +42,11 @@ window.SEAT_DATA = {
     { name: "范淑華", table: 1, seats: 1, note: "爸媽朋友" },
     { name: "陳玉鳳", table: 1, seats: 1, note: "爸媽朋友" },
     // ── 2 桌 ──
-    { name: "王博弘", table: 2, seats: 1, note: "弟弟" },
     { name: "楊琳", table: 2, seats: 1, note: "新娘姊姊" },
     { name: "蔡嘉安", table: 2, seats: 1, note: "新娘姊夫" },
     { name: "乾媽", table: 2, seats: 1, note: "新娘乾媽" },
     { name: "喬喬", table: 2, seats: 1, note: "新娘乾媽姪子" },
+    { name: "喬喬媽媽", table: 2, seats: 1, note: "新娘乾媽家人" },
     { name: "鄧亦婷", table: 2, seats: 3, note: "阿姨" },
     { name: "倪國倩", table: 2, seats: 1, note: "嬸婆" },
     { name: "鄧條枝", table: 2, seats: 1, note: "叔公" },
@@ -60,6 +60,7 @@ window.SEAT_DATA = {
     { name: "陳俊賢", table: 3, seats: 1, note: "表哥" },
     { name: "曹明玉", table: 3, seats: 1, note: "表嫂" },
     { name: "洪錦雀", table: 3, seats: 1, note: "嬸婆" },
+    { name: "王博弘", table: 3, seats: 1, note: "弟弟" },
     // ── 4 桌 ──
     { name: "郭燕華", table: 4, seats: 1, note: "大舅媽" },
     { name: "陳淑芬", table: 4, seats: 1, note: "二舅媽" },
